@@ -1,0 +1,60 @@
+# Graphify Configuration
+# https://github.com/Graphify-Labs/graphify
+
+# Incremental mode: only re-analyze changed files
+incremental: true
+
+# Auto-commit graph updates (requires git hooks)
+auto_commit: false
+
+# File patterns to include
+include:
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.ts"
+  - "**/*.jsx"
+  - "**/*.tsx"
+  - "**/*.java"
+  - "**/*.sql"
+  - "**/*.yaml"
+  - "**/*.yml"
+  - "**/*.json"
+  - "**/*.md"
+
+# File patterns to exclude
+exclude:
+  - "node_modules/**"
+  - ".git/**"
+  - "__pycache__/**"
+  - "*.min.js"
+  - "dist/**"
+  - "build/**"
+  - ".graphify/**"
+
+# Output directory for the graph database
+output_dir: .graphify
+
+# Language-specific extractors
+extractors:
+  python:
+    enabled: true
+    include_tests: false
+  javascript:
+    enabled: true
+    include_tests: false
+  java:
+    enabled: true
+  markdown:
+    enabled: true
+    extract_headings: true
+    extract_links: true
+
+# Semantic extraction (LLM-powered)
+semantic:
+  enabled: true
+  provider: litellm
+  model: deepseek/deepseek-v4-flash
+  api_base: ${LITELLM_BASE_URL}
+  api_key: ${LITELLM_API_KEY}
+  # Only extract semantic docs for changed files (incremental)
+  incremental_only: true
